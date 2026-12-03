@@ -10,7 +10,7 @@ import { useRouter, useParams } from "next/navigation"
 export default function Page() {
   const [query, setQuery] = useState("")
   const [active, setActive] = useState("All Events")
-  const categories = ["All Events", "Workshop", "Conference", "Seminar", "Webinar", "Hackathon", "Panel Discussion"]
+  const categories = ["All Events", "Meetup", "Workshop", "Conference", "Seminar", "Webinar", "Hackathon",]
 
   const filtered = sampleEvents.filter((e) => {
     const matchesCategory = active === 'All Events' ? true : (e?.type || '').toLowerCase().includes(active.toLowerCase())

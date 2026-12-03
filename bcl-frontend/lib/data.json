@@ -643,7 +643,7 @@
       "externalLink": "https://luma.com/sd9re1ll?tk=aSPXh1",
       "image": "/event/Botbuilder.JPG",
       "agenda": [],
-      "type": "Builder's Demo day",
+      "type": "Hackathon, workshop" ,
       "status": "upcoming",
       "endTimestamp": "2026-08-15T23:59:59Z"
     },
@@ -915,8 +915,7 @@
   ],
   "contact": {
     "phones": [
-      "+234 916 270 6257",
-      "+234 901 234 5678"
+      "+234 916 270 6257"
     ],
     "emails": [
       "blockchainlautech@gmail.com",
