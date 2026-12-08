@@ -15,7 +15,31 @@ interface AlbumGalleryProps {
 // Convert web preview URL into a direct full-res original HD download URL (0 API calls)
 function getHdDownloadUrl(url: string): string {
   if (!url) return '';
-  return url.replace(/\/upload\/(?:w_\d+,q_auto(?::\w+)?,f_auto\/)?/, '/upload/fl_attachment/');
+  if (url.includes('res.cloudinary.com')) {
+    return url.replace(/\/upload\/(?:w_\d+,q_auto(?::\w+)?,f_auto\/)?/, '/upload/fl_attachment/');
+  }
+  return url;
+}
+
+async function triggerDownload(e: React.MouseEvent, url: string, filename: string) {
+  e.stopPropagation();
+  if (url.includes('res.cloudinary.com')) return; // Let native anchor download handle Cloudinary fl_attachment
+  e.preventDefault();
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Download failed');
+    const blob = await res.blob();
+    const blobUrl = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(blobUrl);
+  } catch {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
 }
 
 export default function AlbumGallery({ albumName, images, backHref = "/gallery", backLabel = "Back to Albums" }: AlbumGalleryProps) {
@@ -76,8 +100,14 @@ export default function AlbumGallery({ albumName, images, backHref = "/gallery",
                 <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/25 flex items-end justify-end p-3 opacity-0 group-hover:opacity-100">
                   <a
                     href={getHdDownloadUrl(src)}
-                    download
-                    onClick={(e) => e.stopPropagation()}
+                    download={`${albumName.replace(/[^a-zA-Z0-9_-]/g, '_')}-${idx + 1}.jpg`}
+                    onClick={(e) =>
+                      triggerDownload(
+                        e,
+                        getHdDownloadUrl(src),
+                        `${albumName.replace(/[^a-zA-Z0-9_-]/g, '_')}-${idx + 1}.jpg`
+                      )
+                    }
                     className="p-2 rounded-full bg-black/70 hover:bg-blue-600 text-white shadow-md transition-all hover:scale-110 active:scale-95"
                     title="Download HD Photo"
                   >
@@ -103,7 +133,13 @@ export default function AlbumGallery({ albumName, images, backHref = "/gallery",
               download={`${albumName.replace(/[^a-zA-Z0-9_-]/g, '_')}-${selectedIndex + 1}.jpg`}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
+              onClick={(e) =>
+                triggerDownload(
+                  e,
+                  getHdDownloadUrl(images[selectedIndex]),
+                  `${albumName.replace(/[^a-zA-Z0-9_-]/g, '_')}-${selectedIndex + 1}.jpg`
+                )
+              }
               className="flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-full shadow-lg transition-all hover:scale-105 active:scale-95"
               title="Download Original HD Photo"
             >
