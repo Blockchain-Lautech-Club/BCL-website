@@ -127,27 +127,29 @@ const Footer = () => {
               Contact Us
             </h3>
             <ul className="flex flex-col space-y-2 text-left">
-              <li className="flex items-start gap-2 lg:gap-3">
-                <svg
-                  className="mt-0.5 h-5 w-5 shrink-0 text-blue-200"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={1.5}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
-                  />
-                </svg>
-                <Link
-                  href={`mailto:${contact.emails[0]}`}
-                  className="break-all text-xs text-blue-100 transition-colors hover:text-white lg:text-sm"
-                >
-                  {contact.emails[0]}
-                </Link>
-              </li>
+              {contact.emails.map((email) => (
+                <li key={email} className="flex items-start gap-2 lg:gap-3">
+                  <svg
+                    className="mt-0.5 h-5 w-5 shrink-0 text-blue-200"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={1.5}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
+                    />
+                  </svg>
+                  <Link
+                    href={`mailto:${email}`}
+                    className="break-all text-xs text-blue-100 transition-colors hover:text-white lg:text-sm"
+                  >
+                    {email}
+                  </Link>
+                </li>
+              ))}
               <li className="flex items-start gap-2 lg:gap-3">
                 <svg
                   className="mt-0.5 h-5 w-5 shrink-0 fill-blue-200"
